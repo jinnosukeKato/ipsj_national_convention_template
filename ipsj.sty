@@ -20,7 +20,7 @@
 
 % \author{所属}{氏名}{英文氏名}{英文所属}
 %   著者は 1 から，所属は初出順に 1 から番号を振る．
-%   所属（和文）が同じ著者には同じ所属番号を割り当て，記号 †<所属番号> を共有する．
+%   所属（和文）が同じ著者には同じ所属番号を割り当て，同じ記号を共有する．
 \newcount\ipsj@nauthor % 著者数
 \newcount\ipsj@naffil  % 所属数
 \newcount\ipsj@i
@@ -53,12 +53,19 @@
   \fi
 }
 
-% 所属番号 #1 の記号（†1, †2, ...）
-\def\ipsj@mark#1{\textsuperscript{\textdagger#1}}
+% 所属番号 #1 の記号（†, ‡, §, ¶, ‖）
+\def\ipsj@mark#1{\textsuperscript{\ipsj@symbol{#1}}}
+\def\ipsj@symbol#1{%
+  \ifcase#1\or
+    \textdagger\or \textdaggerdbl\or \textsection\or \textparagraph\or \textbardbl%
+  \else
+    \@ctrerr
+  \fi
+}
 
 % 和文の著者・所属（中央揃え，所属は重複なし）：
-%   氏名†1  氏名†1  氏名†2
-%   所属†1  所属†2
+%   氏名†  氏名†  氏名‡
+%   所属†  所属‡
 \def\ipsj@authors{%
   \ipsj@i\@ne
   \loop\ifnum\ipsj@i>\ipsj@nauthor\else
@@ -80,9 +87,9 @@
 
 % 1ページ目下の脚注（記号なし）：
 %   英文タイトル
-%   英文氏名†1, 英文氏名†1, 英文氏名†2
-%   英文所属†1
-%   英文所属†2
+%   英文氏名†, 英文氏名†, 英文氏名‡
+%   英文所属†
+%   英文所属‡
 \def\ipsj@titlefootnote{%
   \begingroup
   \def\thefootnote{}%

@@ -63,14 +63,16 @@
 % 1ページ目下の脚注（記号なし）：
 %   英文タイトル
 %   英文氏名†1, 英文氏名†1, 英文氏名†2
-%   †1 英文所属
-%   †2 英文所属
+%   英文所属†1
+%   英文所属†2
 \def\ipsj@titlefootnote{%
   \begingroup
   \def\thefootnote{}%
   \footnotetext{%
+    % 英文タイトル
     \fontsize{9truept}{11truept}\selectfont\rightskip\z@\@plus1fil
     \textbf{\@titleEn}\\
+    % 英文氏名
     \ipsj@i\@ne
     \loop\ifnum\ipsj@i>\ipsj@nauthor\else
     \ifnum\ipsj@i>\@ne, \fi
@@ -78,10 +80,12 @@
       \ipsj@mark{\csname ipsj@affidx@\the\ipsj@i\endcsname}}%
     \advance\ipsj@i\@ne
     \repeat
+    % 英文所属一覧
     \ipsj@i\@ne
     \loop\ifnum\ipsj@i>\ipsj@naffil\else
-    \\\llap{\ipsj@mark{\the\ipsj@i}\hskip0.3\jsZw}%
+    \\
     \csname ipsj@affen@\the\ipsj@i\endcsname
+    \ipsj@mark{\the\ipsj@i}%
     \advance\ipsj@i\@ne
     \repeat
     \par % 書式（\rightskip 等）が効くよう，脚注のグループ内で段落を終える

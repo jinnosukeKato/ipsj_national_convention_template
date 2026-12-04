@@ -102,9 +102,8 @@
     % 英文所属一覧
     \ipsj@i\@ne
     \loop\ifnum\ipsj@i>\ipsj@naffil\else
-    \\
+    \\\ipsj@mark{\the\ipsj@i}
     \csname ipsj@affen@\the\ipsj@i\endcsname
-    \ipsj@mark{\the\ipsj@i}%
     \advance\ipsj@i\@ne
     \repeat
     \par % 書式（\rightskip 等）が効くよう，脚注のグループ内で段落を終える

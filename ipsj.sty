@@ -2,14 +2,20 @@
 
 \setlength{\columnsep}{7mm}
 
-\renewcommand\footnoterule{\rule{\linewidth}{0.6pt}}
+% 脚注の区切り線：段幅いっぱい，太さ 0.6pt
+\renewcommand\footnoterule{%
+  \kern-2.6\jsc@mpt\kern-.6\p@
+  \hrule width\columnwidth height.6\p@
+  \kern2.6\jsc@mpt
+}
 
 \pagestyle{empty}
 
 % \title{和文タイトル}{英文タイトル}
 \def\title#1#2{%
-  \def\@titleJa{#1}%
-  \def\@titleEn{#2}%
+  % 引数の前後の改行・空白が出力されないよう \ignorespaces と \unskip で取り除く
+  \def\@titleJa{\ignorespaces#1\unskip}%
+  \def\@titleEn{\ignorespaces#2\unskip}%
 }
 
 % \author{所属}{氏名}{英文氏名}{英文所属}
@@ -71,6 +77,7 @@
   \footnotetext{%
     % 英文タイトル
     \fontsize{9truept}{11truept}\selectfont\rightskip\z@\@plus1fil
+    \leftskip\z@
     \textbf{\@titleEn}\\
     % 英文氏名
     \ipsj@i\@ne

@@ -56,14 +56,26 @@
 % 所属番号 #1 の記号（†1, †2, ...）
 \def\ipsj@mark#1{\textsuperscript{\textdagger#1}}
 
-% 著者 #1 番の和文表記（氏名と所属の 2 段）
-\def\ipsj@authorbox#1{%
-  \begin{tabular}[t]{c}
-    \vspace{5pt}\csname ipsj@name@#1\endcsname
-    \ipsj@mark{\csname ipsj@affidx@#1\endcsname} \\
-    \vspace{5pt}\csname ipsj@affja@\csname ipsj@affidx@#1\endcsname\endcsname
-    \ipsj@mark{\csname ipsj@affidx@#1\endcsname}%
-  \end{tabular}%
+% 和文の著者・所属（中央揃え，所属は重複なし）：
+%   氏名†1  氏名†1  氏名†2
+%   所属†1  所属†2
+\def\ipsj@authors{%
+  \ipsj@i\@ne
+  \loop\ifnum\ipsj@i>\ipsj@nauthor\else
+  \ifnum\ipsj@i>\@ne\hskip1.5\jsZw\relax\fi
+  \mbox{\csname ipsj@name@\the\ipsj@i\endcsname
+    \ipsj@mark{\csname ipsj@affidx@\the\ipsj@i\endcsname}}%
+  \advance\ipsj@i\@ne
+  \repeat
+  \par\vspace{5pt}%
+  \ipsj@i\@ne
+  \loop\ifnum\ipsj@i>\ipsj@naffil\else
+  \ifnum\ipsj@i>\@ne\hskip1.5\jsZw\relax\fi
+  \mbox{\csname ipsj@affja@\the\ipsj@i\endcsname
+    \ipsj@mark{\the\ipsj@i}}%
+  \advance\ipsj@i\@ne
+  \repeat
+  \par
 }
 
 % 1ページ目下の脚注（記号なし）：
@@ -105,13 +117,9 @@
   \newpage\null
   \begin{center}
     {\fontsize{16truept}{0pt}\selectfont\@titleJa}\\
-    {\fontsize{10.5pt}{0truept}\selectfont
+    {\fontsize{10.5pt}{14pt}\selectfont
       \begin{center}
-        \ipsj@i\@ne
-        \loop\ifnum\ipsj@i>\ipsj@nauthor\else
-        \expandafter\ipsj@authorbox\expandafter{\the\ipsj@i}
-        \advance\ipsj@i\@ne
-        \repeat
+        \ipsj@authors
       \end{center}
     }
   \end{center}
